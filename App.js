@@ -1,20 +1,19 @@
+import { useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import HomeScreen from './src/screens/HomeScreen';
+import InventoryScreen from './src/screens/InventoryScreen';
 
 export default function App() {
+  const [screen, setScreen] = useState('home');
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
+    <>
       <StatusBar style="auto" />
-    </View>
+      {screen === 'home' ? (
+        <HomeScreen onGoToInventory={() => setScreen('inventory')} />
+      ) : (
+        <InventoryScreen onGoBack={() => setScreen('home')} />
+      )}
+    </>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
